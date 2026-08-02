@@ -163,13 +163,13 @@ The output installer **`SmartSnap Setup 0.1.0.exe`** will be in the `release/` d
 
 ---
 
-## 📥 Downloads
+## 📥 Downloads & Releases
 
-Get the latest Windows installer from the **[GitHub Releases Page](https://github.com/Harshgup16/SmartSnap/releases)**:
+Get the official desktop release from the **[GitHub Releases Page](https://github.com/Harshgup16/SmartSnap-app/releases)**:
 
-| Platform | File Type | Download |
-| :--- | :---: | :--- |
-| **Windows 10 / 11** | `.exe` | [📥 Download SmartSnap Setup](https://github.com/Harshgup16/SmartSnap/releases/latest) |
+| Platform | File Type | Download Link | Description |
+| :--- | :---: | :---: | :--- |
+| **Windows 10 / 11** | `.exe` | [📥 Download SmartSnap Setup 0.1.0.exe](https://github.com/Harshgup16/SmartSnap-app/releases/latest) | Official Windows NSIS Desktop App Installer |
 
 ---
 
