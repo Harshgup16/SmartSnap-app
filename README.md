@@ -20,33 +20,45 @@
 
 ## 📷 Screenshots
 
-<p align="center">
-  <img src="public/image.png" alt="SmartSnap — App Dashboard with organized gallery view" width="100%" />
-</p>
-<p align="center"><b>SmartSnap Dashboard</b> — Screenshots auto-organized by application with glassmorphic UI, search, lightbox preview, and one-click actions.</p>
-
-<br />
-
-<p align="center">
-  <img src="public/image2.png" alt="SmartSnap — Auto-generated app folders in Windows Explorer" width="100%" />
-</p>
-<p align="center"><b>Auto-Generated Folders</b> — Each screenshot is saved into a folder named after the active app (YouTube, VS Code, Discord, etc.) — no manual sorting required.</p>
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <b>🖥️ SmartSnap Dashboard — Gallery View</b><br/><br/>
+      <img src="public/image.png" alt="SmartSnap App Dashboard" width="100%"/>
+    </td>
+    <td align="center" width="50%">
+      <b>📂 Auto-Generated App Folders in Explorer</b><br/><br/>
+      <img src="public/image2.png" alt="Auto-organized folders in Windows Explorer" width="100%"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Screenshots organized by app with search, lightbox preview & one-click actions</sub></td>
+    <td align="center"><sub>Each capture is saved into a folder named after the active app — zero manual sorting</sub></td>
+  </tr>
+</table>
 
 ---
 
 ## 🌟 Why SmartSnap?
 
-Traditional screenshot tools dump all captures into a single folder. Finding that one screenshot of a specific app from three days ago? **Painful.** SmartSnap solves this by **automatically detecting the active application** when you take a screenshot and organizing captures into app-specific folders — instantly and silently.
+> **The problem every developer and student knows:**
+> You take 50 screenshots in a day — coding sessions, YouTube tutorials, GitHub PRs, assignment PDFs.
+> They all land in one flat folder called `Screenshots/`.
+> Three days later, finding any specific one is a nightmare.
 
-### ⚡ Core USP: Auto-Detect & Auto-Organize
+SmartSnap fixes this with **zero extra effort**. It silently watches which app is active when you press the hotkey, and drops your screenshot directly into a folder named after that app — automatically.
 
-Press **`Ctrl+Shift+S`** anywhere on your desktop. SmartSnap instantly:
+### ⚡ How It Works — One Hotkey, Five Smart Steps
 
-1. 📷 **Captures** your entire screen at native resolution (HiDPI/Retina aware).
-2. 🧠 **Detects** the **active application** (VS Code, Chrome, Discord, etc.) — including smart browser tab parsing (identifies "YouTube", "GitHub", "ChatGPT" instead of just "Google Chrome").
-3. 📁 **Saves** the screenshot into an **auto-created folder named after the app**.
-4. ⚡ **Triggers** a subtle **screen flash blink** for visual capture feedback.
-5. 🔔 **Sends** a **native OS notification** confirming the save location.
+Press **`Ctrl+Shift+S`** anywhere on your desktop. In under a second, SmartSnap:
+
+| Step | What happens |
+|:---:|:---|
+| 1️⃣ | 📷 **Captures** your full screen at native resolution — HiDPI & Retina display aware |
+| 2️⃣ | 🧠 **Identifies** the active app — works for native apps *and* browser tabs (detects `YouTube`, `GitHub`, `ChatGPT`, not just `Google Chrome`) |
+| 3️⃣ | 📁 **Creates** a folder named after that app (if it doesn't exist) and saves the screenshot inside |
+| 4️⃣ | ⚡ **Flashes** a subtle white blink so you know the capture registered — like a camera shutter |
+| 5️⃣ | 🔔 **Notifies** you with a native OS notification showing exactly where the file was saved |
 
 ---
 
@@ -90,48 +102,6 @@ Press **`Ctrl+Shift+S`** anywhere on your desktop. SmartSnap instantly:
 - **`electron-builder`** — Packages into Windows NSIS installer (`.exe`).
 
 ---
-
-## 🏗️ How It Works — Under the Hood
-
-```mermaid
-graph TD
-    subgraph OS Hardware Layer
-        GS["Global Shortcuts (Ctrl+Shift+S)"]
-        DC[DesktopCapturer / Display API]
-        AW["Active-Win (UIAutomation)"]
-        FS[(Local Storage / Pictures)]
-    end
-
-    subgraph "Backend: Electron Main Process"
-        MC[Main Controller]
-        CE[Capture Engine]
-        BM["Blink Overlay (blink.html)"]
-        CM["Config Manager (JSON)"]
-    end
-
-    subgraph Bridge Layer
-        PR["ContextBridge (preload.js)"]
-    end
-
-    subgraph "Frontend: Next.js UI"
-        DB[React Dashboard]
-        ST[Settings Strip]
-        GL[Image Gallery]
-    end
-
-    GS -->|Trigger Capture| MC
-    MC -->|1. Request Capture| DC
-    DC -->|Buffer Complete| CE
-    CE -->|2. Trigger Flash| BM
-    MC -->|Parallel Query| AW
-    AW -->|Active Context| CE
-    CE -->|Resolve Base Path| CM
-    CE -->|Write File| FS
-    CE -->|IPC Event| PR
-    CM <-->|Get/Save Path| PR
-    PR <-->|Invoke APIs| DB
-    FS -->|Read Previews| GL
-```
 
 ### Key Design Decisions
 
